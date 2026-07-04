@@ -38,35 +38,47 @@ class Pesanan extends BaseController
         return view('pesanan/v_tambah', $data);
     }
 
-    // Proses Simpan
+    // Proses Simpan dari Keranjang ke Database
     public function simpan()
     {
+        // 1. Ambil data keranjang dari session
+        $cart = session()->get('keranjang');
+        
+        if (empty($cart)) {
+            session()->setFlashdata('pesan', 'Keranjang masih kosong!');
+            return redirect()->to(base_url('pesanan/tambah'));
+        }
+
+        // 2. Validasi input nama dan nomor HP dari form checkout
         $rules = [
             'nama_pelanggan' => 'required',
-            'no_hp'          => 'required|numeric', // Validasi nomor HP
-            'layanan_id'     => 'required',
-            'berat'          => 'required|numeric'
+            'no_hp'          => 'required|numeric'
         ];
 
         if (!$this->validate($rules)) {
+            session()->setFlashdata('pesan', 'Pastikan Nama dan Nomor HP telah diisi dengan benar!');
             return redirect()->to(base_url('pesanan/tambah'))->withInput();
         }
 
-        // Kalkulasi Total Harga (Harga x Berat)
-        $layanan_id = $this->request->getPost('layanan_id');
-        $berat = $this->request->getPost('berat');
-        $data_layanan = $this->layananModel->find($layanan_id);
-        $total_harga = $data_layanan['harga'] * $berat;
+        $nama_pelanggan = $this->request->getPost('nama_pelanggan');
+        $no_hp = $this->request->getPost('no_hp');
 
-        $this->pesananModel->save([
-            'nama_pelanggan' => $this->request->getPost('nama_pelanggan'),
-            'no_hp'          => $this->request->getPost('no_hp'), // Simpan nomor HP
-            'layanan_id'     => $layanan_id,
-            'berat'          => $berat,
-            'total_harga'    => $total_harga,
-            'status'         => 'Menunggu'
-        ]);
+        // 3. Looping data keranjang dan simpan ke database
+        foreach ($cart as $item) {
+            $this->pesananModel->save([
+                'nama_pelanggan' => $nama_pelanggan,
+                'no_hp'          => $no_hp,
+                'layanan_id'     => $item['id_layanan'],
+                'berat'          => $item['qty'],           // Menggunakan qty dari keranjang sebagai berat
+                'total_harga'    => $item['subtotal'],      // Menggunakan subtotal dari keranjang
+                'status'         => 'Menunggu'              // Status default Anda
+            ]);
+        }
 
+        // 4. Kosongkan keranjang setelah berhasil checkout
+        session()->remove('keranjang');
+
+        // 5. Arahkan ke halaman sukses
         session()->setFlashdata('pesan', 'Pesanan berhasil dibuat!');
         return redirect()->to(base_url('pesanan/sukses'));
     }
@@ -103,7 +115,7 @@ class Pesanan extends BaseController
 
         $this->pesananModel->update($id, [
             'nama_pelanggan' => $this->request->getPost('nama_pelanggan'),
-            'no_hp'          => $this->request->getPost('no_hp'), // Update nomor HP
+            'no_hp'          => $this->request->getPost('no_hp'),
             'layanan_id'     => $layanan_id,
             'berat'          => $berat,
             'total_harga'    => $total_harga,
@@ -120,5 +132,45 @@ class Pesanan extends BaseController
         $this->pesananModel->delete($id);
         session()->setFlashdata('pesan', 'Pesanan berhasil dibatalkan/dihapus.');
         return redirect()->to(base_url('pesanan'));
+    }
+
+    // Fungsi untuk memasukkan item ke keranjang (session)
+    public function tambah_keranjang()
+    {
+        $cart = session()->get('keranjang');
+        if (!$cart) {
+            $cart = [];
+        }
+
+        $harga = $this->request->getPost('harga');
+        $qty = $this->request->getPost('qty');
+
+        $item = [
+            'id_layanan'   => $this->request->getPost('id_layanan'),
+            'nama_layanan' => $this->request->getPost('nama_layanan'),
+            'harga'        => $harga,
+            'qty'          => $qty,
+            'subtotal'     => $harga * $qty
+        ];
+
+        $cart[] = $item;
+        session()->set('keranjang', $cart);
+
+        return redirect()->to('pesanan/tambah')->with('pesan', 'Layanan ditambahkan ke keranjang!');
+    }
+
+    // Fungsi untuk menghapus salah satu item di keranjang
+    public function hapus_keranjang($id)
+    {
+        $cart = session()->get('keranjang');
+        
+        if (isset($cart[$id])) {
+            unset($cart[$id]);
+        }
+        
+        $cart = array_values($cart);
+        session()->set('keranjang', $cart);
+
+        return redirect()->to('pesanan/tambah');
     }
 }

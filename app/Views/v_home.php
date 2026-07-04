@@ -3,106 +3,246 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($title); ?></title>
+    <title>Beranda | Space Laundry</title>
+    
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts: Orbitron (Judul) & Poppins (Teks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Kustomisasi CSS Tema Space / Futuristik -->
     <style>
+        :root {
+            --dark-blue: #0b132b;    /* Biru sangat gelap untuk background utama */
+            --navy: #1c2541;         /* Biru navy untuk elemen sekunder */
+            --cyan: #00e5ff;         /* Cyan menyala untuk aksen */
+            --white: #ffffff;
+            --text-muted: #a0aec0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-blue);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Mengaplikasikan Font Orbitron khusus untuk Judul */
+        h1, h2, h3, h4, h5, h6, .navbar-brand, .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Styling Navbar */
+        .navbar {
+            background-color: rgba(11, 19, 43, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+        }
+        
+        .navbar-brand {
+            color: var(--cyan) !important;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+        }
+
+        .nav-link {
+            color: var(--white) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--cyan) !important;
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+        }
+
+        /* Warna Teks Kustom */
+        .text-cyan {
+            color: var(--cyan) !important;
+        }
+
+        /* Tombol Futuristik */
+        .btn-cyan {
+            background-color: var(--cyan);
+            color: var(--dark-blue);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border: 2px solid var(--cyan);
+            border-radius: 8px;
+            padding: 12px 28px;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cyan:hover {
+            background-color: transparent;
+            color: var(--cyan);
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-cyan {
+            background-color: transparent;
+            color: var(--cyan);
+            font-weight: 600;
+            border: 2px solid var(--cyan);
+            border-radius: 8px;
+            padding: 12px 28px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-cyan:hover {
+            background-color: var(--cyan);
+            color: var(--dark-blue);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+
+        /* Kartu Fitur */
+        .feature-card {
+            background-color: rgba(28, 37, 65, 0.6);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px 20px;
+            backdrop-filter: blur(5px);
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--cyan);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--cyan);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+        }
+
+        /* Hero Section */
         .hero-section {
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-            color: white;
-            padding: 140px 0;
+            padding: 80px 0;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
         }
     </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top py-3">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="<?= base_url('/'); ?>">
-                <i class="bi bi-stars"></i> Space Laundry
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="<?= base_url('/'); ?>">
+                <!-- Ikon Kapsul Kecil untuk Navbar -->
+                <i class="bi bi-capsule me-2 fs-3"></i>SPACE LAUNDRY
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list text-cyan fs-2"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="<?= base_url('/'); ?>">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= base_url('harga'); ?>">Daftar Harga</a>
-                    </li>
-                    
-                    <?php if(session()->get('isLoggedIn')): ?>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= base_url('layanan'); ?>">Kelola Layanan</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link fw-bold text-warning" href="<?= base_url('pesanan'); ?>">Manajemen Pesanan</a>
-                        </li>
-                    <?php endif; ?>
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="<?= base_url('/'); ?>">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= base_url('harga'); ?>">Daftar Harga</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<?= base_url('pesanan/tambah'); ?>">Buat Pesanan</a></li>
                 </ul>
-
-                <?php if(session()->get('isLoggedIn')): ?>
-                    <a href="<?= base_url('logout'); ?>" class="btn btn-outline-danger ms-lg-3 mt-2 mt-lg-0 fw-bold">
-                        <i class="bi bi-box-arrow-right"></i> Logout
-                    </a>
-                <?php else: ?>
-                    <a href="<?= base_url('login'); ?>" class="btn btn-outline-light ms-lg-3 mt-2 mt-lg-0 fw-bold">
-                        <i class="bi bi-box-arrow-in-right"></i> Login Admin
-                    </a>
-                    <a href="<?= base_url('pesanan/tambah'); ?>" class="btn btn-primary ms-lg-2 mt-2 mt-lg-0 fw-bold">
-                        <i class="bi bi-cart-plus"></i> Buat Pesanan
-                    </a>
-                <?php endif; ?>
+                <div class="d-flex">
+                    <a href="<?= base_url('login'); ?>" class="btn btn-outline-cyan btn-sm px-4 rounded-pill">
+                        <i class="bi bi-shield-lock-fill me-1"></i> Login </a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <section class="hero-section text-center">
+    <!-- Hero Section -->
+    <section class="hero-section">
         <div class="container">
-            <h1 class="display-4 fw-bold mb-3">Pakaian Bersih Sekejap Kecepatan Cahaya!</h1>
-            <p class="lead mb-4">Selamat datang di Space Laundry. Kami siap memproses cucian kotor Anda dengan teknologi modern, higienis, dan selesai tepat waktu.</p>
-            <a href="<?= base_url('pesanan/tambah'); ?>" class="btn btn-primary btn-lg px-4 me-2">Order Sekarang</a>
-            <a href="<?= base_url('harga'); ?>" class="btn btn-light btn-lg px-4">Cek Daftar Harga</a>
+            <div class="row align-items-center flex-column-reverse flex-lg-row text-center text-lg-start">
+                
+                <!-- Teks Utama -->
+                <div class="col-lg-7 mt-5 mt-lg-0">
+                    <h5 class="text-cyan fw-bold tracking-wide mb-3" style="letter-spacing: 3px;">#1 FUTURISTIC LAUNDRY</h5>
+                    <h1 class="display-3 fw-bold glow-text mb-4">
+                        CUCIAN BERSIH <br> 
+                        SECEPAT <span class="text-cyan">KAPSUL</span>
+                    </h1>
+                    <p class="lead mb-5" style="color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 0 0;">
+                        Tinggalkan cara lama. Sistem otomatis kapsul mesin cuci kami memastikan pakaian Anda ditangani dengan presisi tinggi, bersih sempurna, dan wangi yang tahan lama.
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                        <a href="<?= base_url('pesanan/tambah'); ?>" class="btn btn-cyan btn-lg">
+                            <i class="bi bi-play-circle-fill me-2"></i> Mulai Transaksi
+                        </a>
+                        <a href="<?= base_url('harga'); ?>" class="btn btn-outline-cyan btn-lg">
+                            <i class="bi bi-tags me-2"></i> Lihat Harga
+                        </a>
+                    </div>
+                </div>
+
+                
+
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
-    <section class="py-5 bg-light">
-        <div class="container text-center">
-            <h2 class="fw-bold mb-5">Mudahnya Mencuci di Space Laundry</h2>
-            <div class="row text-center">
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <div class="p-3 bg-white rounded-circle d-inline-block shadow-sm mb-3">
-                        <h2 class="text-dark m-0"><i class="bi bi-phone"></i></h2>
-                    </div>
-                    <h5 class="fw-bold">1. Buat Pesanan</h5>
-                    <p class="text-muted small">Input data diri dan berat cucian Anda melalui menu Order di website kami.</p>
+    <!-- Features Section -->
+    <section class="container pb-5 mb-5">
+        <div class="row g-4 text-center">
+            <!-- Fitur 1 -->
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <i class="bi bi-fan feature-icon" style="display: inline-block; animation: spin 4s linear infinite;"></i>
+                    <h4 class="fw-bold mb-3">Sirkulasi Udara Aktif</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Proses pengeringan menggunakan udara bertekanan untuk menjaga serat kain tetap lembut.</p>
                 </div>
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <div class="p-3 bg-white rounded-circle d-inline-block shadow-sm mb-3">
-                        <h2 class="text-dark m-0"><i class="bi bi-droplet-half"></i></h2>
-                    </div>
-                    <h5 class="fw-bold">2. Proses Cuci</h5>
-                    <p class="text-muted small">Pakaian Anda dipilah, dicuci bersih, dan disetrika dengan rapi.</p>
+            </div>
+            <!-- Fitur 2 -->
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <i class="bi bi-stars feature-icon"></i>
+                    <h4 class="fw-bold mb-3">Teknologi Nano</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Membersihkan noda membandel hingga ke serat kain terdalam dengan deterjen anti-bakteri.</p>
                 </div>
-                <div class="col-md-4">
-                    <div class="p-3 bg-white rounded-circle d-inline-block shadow-sm mb-3">
-                        <h2 class="text-dark m-0"><i class="bi bi-check-circle"></i></h2>
-                    </div>
-                    <h5 class="fw-bold">3. Selesai</h5>
-                    <p class="text-muted small">Pakaian kembali dalam keadaan bersih, wangi, dan siap dipakai.</p>
+            </div>
+            <!-- Fitur 3 -->
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <i class="bi bi-shield-check feature-icon"></i>
+                    <h4 class="fw-bold mb-3">Keamanan Data</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Riwayat transaksi dan data pelanggan Anda dienkripsi penuh di dalam database canggih kami.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="bg-dark text-white text-center py-3 mt-auto">
-        <div class="container">
-            <p class="mb-0">&copy; <?= date('Y'); ?> Space Laundry. A11.2024.16087</p>
-        </div>
+    <!-- Footer -->
+    <footer class="mt-auto py-4 text-center" style="background-color: var(--navy); border-top: 1px solid rgba(0, 229, 255, 0.1);">
+        <p class="mb-0 text-muted small">&copy; <?= date('Y'); ?> <span class="text-cyan font-orbitron">SPACE LAUNDRY</span>. All Systems Nominal.</p>
     </footer>
 
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Animasi CSS tambahan untuk icon fan -->
+    <style>
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
 </body>
 </html>

@@ -26,8 +26,8 @@ class Home extends BaseController
 
         // 2. Ambil semua data dari tabel layanan
         $data = [
-            'title'        => 'Daftar Harga | Space Laundry',
-            'daftar_harga' => $layananModel->findAll()
+            'title'   => 'Daftar Harga | Space Laundry',
+            'layanan' => $layananModel->findAll() // Diubah menjadi 'layanan' agar nyambung dengan v_harga.php
         ];
 
         // 3. Kirim data ke view v_harga

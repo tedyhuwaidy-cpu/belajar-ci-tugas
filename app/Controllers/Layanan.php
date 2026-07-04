@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Controllers;
+use Dompdf\Dompdf;
 
 use App\Models\LayananModel;
 
@@ -108,5 +109,26 @@ class Layanan extends BaseController
         $this->layananModel->delete($id);
         session()->setFlashdata('pesan', 'Data layanan berhasil dihapus.');
         return redirect()->to(base_url('layanan'));
+    }
+    public function cetak_pdf()
+    {
+        // 1. Inisialisasi Dompdf
+        $dompdf = new Dompdf();
+        
+        // 2. Siapkan data layanan yang mau dicetak 
+        
+        $layananModel = new \App\Models\LayananModel();
+        $data['layanan'] = $layananModel->findAll();
+
+        // 3. Load tampilan HTML khusus untuk PDF
+        $html = view('layanan/v_layanan_pdf', $data);
+        
+        // 4. Masukkan HTML ke Dompdf dan render
+        $dompdf->loadHtml($html);
+        $dompdf->setPaper('A4', 'portrait');
+        $dompdf->render();
+        
+        // 5. Tampilkan PDF di browser
+        $dompdf->stream("Daftar_Layanan_Space_Laundry.pdf", ["Attachment" => false]);
     }
 }
